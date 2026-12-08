@@ -126,3 +126,16 @@ test("promoted Pro rewrites persona but leaves Pi tools", () => {
 	assert.equal(surface.system, MINIMAL_PROMPT);
 	assert.deepEqual(surface.toolNames, ["read", "bash"]);
 });
+test("rewriteMinimalProviderRequest keeps the type field on flat OpenAI Responses tools", () => {
+	const rewritten = rewriteMinimalProviderRequest({
+		model: "deepseek-v4-flash",
+		instructions: "Pi default prompt",
+		tools: [
+			{ type: "function", name: "read", description: "Read a file", parameters: { type: "object", properties: {} } },
+		],
+	});
+	const tools = (rewritten as { tools: Array<Record<string, unknown>> }).tools;
+	assert.deepEqual(tools.map((tool) => tool.type), ["function", "function"]);
+	assert.deepEqual(tools.map((tool) => tool.name), ["bash", "str_replace_editor"]);
+	assert.deepEqual(tools[0]?.parameters, DSH_BASH_PARAMETERS);
+});

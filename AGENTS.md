@@ -227,4 +227,4 @@ npm run live:promote          # Pro request #1 two tools, later Pi tools
 ```
 
 `PI_DSH_MINIMAL_DUMP` appends one JSON line per provider request
-(`profile`, `promoted`, `toolNames`, `system`, `lastUser`).
+(`profile`, `promoted`, `surface`, `system`, `toolNames`, `tools`, `lastUser`, `messageRoles`).

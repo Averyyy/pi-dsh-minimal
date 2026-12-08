@@ -31,6 +31,15 @@ function exactNamedParameterTools(): Record<string, unknown>[] {
 	}));
 }
 
+function exactResponsesTools(): Record<string, unknown>[] {
+	return DSH_MINIMAL_TOOLS.map((tool) => ({
+		type: "function",
+		name: tool.name,
+		description: tool.description,
+		parameters: structuredClone(tool.parameters),
+	}));
+}
+
 function rewriteTools(tools: unknown): unknown {
 	if (!Array.isArray(tools)) {
 		return exactChatCompletionsTools();
@@ -43,6 +52,9 @@ function rewriteTools(tools: unknown): unknown {
 		return exactAnthropicTools();
 	}
 	if (isObject(first) && typeof first.name === "string" && "parameters" in first) {
+		if (first.type === "function") {
+			return exactResponsesTools();
+		}
 		return exactNamedParameterTools();
 	}
 	return exactChatCompletionsTools();
